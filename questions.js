@@ -1,4 +1,1960 @@
 const LECTURES_DATA = {
+  "2": {
+    id: "2",
+    titleEn: "Lecture 2: Robotic System Components",
+    titleAr: "المحاضرة 2: مكونات الأنظمة الروبوتية",
+    descEn: "Covers the fundamental elements of robot systems: sensors (accelerometers, vision, force, proximity, IR, ultrasound, tilt), actuators (DC, stepper, servo, pneumatic, hydraulic), controllers, joint structures, and end effectors.",
+    descAr: "تغطي المكونات الأساسية للروبوتات: الحساسات (التسارع، الرؤية، القوة، التقارب، تحت الحمراء، فوق الصوتية، والميل)، المشغلات (DC، السيرفو، الخطوي، الهوائي، والهيدروليكي)، المتحكمات، وهياكل المفاصل وحركات المعصم والنهايات الطرفية.",
+    questions: [
+      {
+        id: 1,
+        question: "A robotic system is mainly composed of:",
+        options: {
+          A: "Sensors, Actuators, and Controller",
+          B: "Motors, Wheels, and Battery",
+          C: "Camera, GPS, and Screen",
+          D: "CPU, Memory, and Keyboard"
+        },
+        answer: "A",
+        explanation: "A robot is fundamentally composed of sensors (to perceive the environment), actuators (to act and move within the environment), and a controller (to process sensor data and command the actuators)."
+      },
+      {
+        id: 2,
+        question: "The purpose of sensors in a robot is to:",
+        options: {
+          A: "Perceive the environment",
+          B: "Generate motion",
+          C: "Supply electrical power",
+          D: "Store program data"
+        },
+        answer: "A",
+        explanation: "Sensors allow a robot to gather physical information about its surroundings and internal state, enabling perception."
+      },
+      {
+        id: 3,
+        question: "Which of the following is a sensor?",
+        options: {
+          A: "Accelerometer",
+          B: "Servo Motor",
+          C: "Pneumatic Cylinder",
+          D: "Hydraulic Motor"
+        },
+        answer: "A",
+        explanation: "An accelerometer is a sensing device that measures acceleration. Servo motors, pneumatic cylinders, and hydraulic motors are actuators."
+      },
+      {
+        id: 4,
+        question: "Which sensor is commonly used to measure acceleration?",
+        options: {
+          A: "Accelerometer",
+          B: "Force Sensor",
+          C: "Vision Sensor",
+          D: "Tilt Sensor"
+        },
+        answer: "A",
+        explanation: "Accelerometers specifically measure linear acceleration forces along one or more axes."
+      },
+      {
+        id: 5,
+        question: "Which sensor provides image information?",
+        options: {
+          A: "Vision Sensor",
+          B: "Force Sensor",
+          C: "Proximity Sensor",
+          D: "Ultrasonic Sensor"
+        },
+        answer: "A",
+        explanation: "Vision sensors (cameras) capture visual data, providing 2D or 3D images of the environment."
+      },
+      {
+        id: 6,
+        question: "A force sensor is mainly used to measure:",
+        options: {
+          A: "Applied force",
+          B: "Distance traveled",
+          C: "Temperature",
+          D: "Voltage level"
+        },
+        answer: "A",
+        explanation: "Force sensors detect physical resistance, contact force, or torque applied to the robot parts."
+      },
+      {
+        id: 7,
+        question: "Which sensor is commonly used to detect nearby objects?",
+        options: {
+          A: "Proximity Sensor",
+          B: "Accelerometer",
+          C: "Vision Sensor",
+          D: "Gyroscope"
+        },
+        answer: "A",
+        explanation: "Proximity sensors detect the presence of nearby objects within a short range without physical contact."
+      },
+      {
+        id: 8,
+        question: "Which sensor uses infrared radiation?",
+        options: {
+          A: "Infrared Sensor",
+          B: "Force Sensor",
+          C: "Tilt Sensor",
+          D: "Accelerometer"
+        },
+        answer: "A",
+        explanation: "Infrared (IR) sensors emit and/or detect infrared light to measure distance, track obstacles, or read signals."
+      },
+      {
+        id: 9,
+        question: "Which sensor commonly uses sound waves?",
+        options: {
+          A: "Ultrasonic Sensor",
+          B: "Vision Sensor",
+          C: "Infrared Sensor",
+          D: "Force Sensor"
+        },
+        answer: "A",
+        explanation: "Ultrasonic sensors emit high-frequency sound waves and measure the echo return time to calculate distance."
+      },
+      {
+        id: 10,
+        question: "A tilt sensor is mainly used to detect:",
+        options: {
+          A: "Inclination angle",
+          B: "Light intensity",
+          C: "Sound level",
+          D: "Pressure change"
+        },
+        answer: "A",
+        explanation: "Tilt sensors determine the orientation or angular deviation (tilt) of the robot relative to gravity."
+      },
+      {
+        id: 11,
+        question: "Which of the following is an actuator?",
+        options: {
+          A: "DC Motor",
+          B: "Accelerometer",
+          C: "Camera",
+          D: "Compass"
+        },
+        answer: "A",
+        explanation: "A DC motor converts electrical energy into mechanical rotation, making it an actuator. Accelerometers, cameras, and compasses are sensors."
+      },
+      {
+        id: 12,
+        question: "Which actuator uses compressed air?",
+        options: {
+          A: "Pneumatic Motor",
+          B: "DC Motor",
+          C: "Servo Motor",
+          D: "Stepper Motor"
+        },
+        answer: "A",
+        explanation: "Pneumatic actuators/motors use the pressure of compressed air to generate linear or rotational motion."
+      },
+      {
+        id: 13,
+        question: "Which actuator uses fluid pressure?",
+        options: {
+          A: "Hydraulic Motor",
+          B: "Servo Motor",
+          C: "Stepper Motor",
+          D: "Ultrasonic Sensor"
+        },
+        answer: "A",
+        explanation: "Hydraulic actuators/motors utilize pressurized liquid (usually oil) to exert high forces and generate motion."
+      },
+      {
+        id: 14,
+        question: "Which actuator is widely used in robotics for continuous rotation?",
+        options: {
+          A: "DC Motor",
+          B: "Tilt Sensor",
+          C: "Vision Sensor",
+          D: "Accelerometer"
+        },
+        answer: "A",
+        explanation: "Direct Current (DC) motors provide continuous high-speed rotation and are standard for driving robot wheels."
+      },
+      {
+        id: 15,
+        question: "Which actuator is designed for accurate angular positioning?",
+        options: {
+          A: "Servo Motor",
+          B: "Hydraulic Motor",
+          C: "Pneumatic Cylinder",
+          D: "Ultrasonic Sensor"
+        },
+        answer: "A",
+        explanation: "Servo motors contain internal feedback mechanisms to precisely control the angular position of their output shaft."
+      },
+      {
+        id: 16,
+        question: "Which actuator moves in discrete steps?",
+        options: {
+          A: "Stepper Motor",
+          B: "DC Motor",
+          C: "Hydraulic Motor",
+          D: "Pneumatic Motor"
+        },
+        answer: "A",
+        explanation: "Stepper motors rotate in fixed, incremental angles (steps) by energizing electromagnetic coils in sequence."
+      },
+      {
+        id: 17,
+        question: "The controller in a robot is responsible for:",
+        options: {
+          A: "Processing information and making decisions",
+          B: "Generating mechanical motion",
+          C: "Measuring distance",
+          D: "Detecting obstacles"
+        },
+        answer: "A",
+        explanation: "The controller acts as the 'brain' of the robot, executing software, processing sensor inputs, and sending control commands to actuators."
+      },
+      {
+        id: 18,
+        question: "Which component converts analog signals into digital values?",
+        options: {
+          A: "Analog-to-Digital Converter",
+          B: "Servo Motor",
+          C: "End Effector",
+          D: "Pneumatic Cylinder"
+        },
+        answer: "A",
+        explanation: "An Analog-to-Digital Converter (ADC) translates continuous analog voltages from sensors into discrete digital numbers readable by microcontrollers."
+      },
+      {
+        id: 19,
+        question: "Operational amplifiers are commonly associated with:",
+        options: {
+          A: "Signal processing",
+          B: "Mechanical movement",
+          C: "Object grasping",
+          D: "Wheel rotation"
+        },
+        answer: "A",
+        explanation: "Operational amplifiers (op-amps) are key electronic components used to amplify, filter, and process analog signals."
+      },
+      {
+        id: 20,
+        question: "Storage hardware is mainly used for:",
+        options: {
+          A: "Saving data and programs",
+          B: "Measuring speed",
+          C: "Moving robot joints",
+          D: "Detecting obstacles"
+        },
+        answer: "A",
+        explanation: "Storage devices (like flash memory or EEPROM) hold the robot's operating system, control algorithms, and recorded data."
+      },
+      {
+        id: 21,
+        question: "Robot systems are composed of links connected by:",
+        options: {
+          A: "Joints",
+          B: "Sensors",
+          C: "Controllers",
+          D: "Batteries"
+        },
+        answer: "A",
+        explanation: "The mechanical structure of a robot consists of rigid links connected together by joints that allow relative motion."
+      },
+      {
+        id: 22,
+        question: "A revolute joint allows:",
+        options: {
+          A: "Rotational motion",
+          B: "Linear motion",
+          C: "No motion",
+          D: "Random motion"
+        },
+        answer: "A",
+        explanation: "A revolute joint (or hinge joint) provides a single axis of rotation, allowing angular motion between two links."
+      },
+      {
+        id: 23,
+        question: "A prismatic joint allows:",
+        options: {
+          A: "Linear motion",
+          B: "Rotational motion",
+          C: "Circular motion",
+          D: "Oscillating motion"
+        },
+        answer: "A",
+        explanation: "A prismatic joint (or sliding joint) enables linear sliding motion along a single axis between two links."
+      },
+      {
+        id: 24,
+        question: "A revolute joint has:",
+        options: {
+          A: "One degree of freedom",
+          B: "Two degrees of freedom",
+          C: "Three degrees of freedom",
+          D: "Six degrees of freedom"
+        },
+        answer: "A",
+        explanation: "A standard revolute joint allows rotation about a single axis, which corresponds to one degree of freedom (1 DOF)."
+      },
+      {
+        id: 25,
+        question: "A Hooke joint has:",
+        options: {
+          A: "Two degrees of freedom",
+          B: "One degree of freedom",
+          C: "Three degrees of freedom",
+          D: "Four degrees of freedom"
+        },
+        answer: "A",
+        explanation: "A Hooke joint (universal joint) connects two shafts and allows rotation about two orthogonal axes, giving it two degrees of freedom (2 DOF)."
+      },
+      {
+        id: 26,
+        question: "A spherical joint provides:",
+        options: {
+          A: "Three degrees of freedom",
+          B: "One degree of freedom",
+          C: "Two degrees of freedom",
+          D: "Zero degrees of freedom"
+        },
+        answer: "A",
+        explanation: "A spherical joint (ball-and-socket joint) allows rotational motion about three orthogonal axes (pitch, roll, yaw), yielding three degrees of freedom (3 DOF)."
+      },
+      {
+        id: 27,
+        question: "A manipulator is generally classified based on:",
+        options: {
+          A: "The first three arm joints",
+          B: "The wrist joints only",
+          C: "The end effector shape",
+          D: "The sensor type"
+        },
+        answer: "A",
+        explanation: "Robotic manipulators (arms) are classified (e.g., Cartesian, Cylindrical, Spherical, SCARA, Articulated) by the configuration of their first three main joints (which position the wrist)."
+      },
+      {
+        id: 28,
+        question: "The wrist is located between:",
+        options: {
+          A: "Arm and End Effector",
+          B: "Sensor and Controller",
+          C: "Wheel and Motor",
+          D: "Battery and Controller"
+        },
+        answer: "A",
+        explanation: "The wrist assembly connects the main positioning arm (manipulator body) to the tool or gripper (end effector)."
+      },
+      {
+        id: 29,
+        question: "Wrist joints are usually:",
+        options: {
+          A: "Revolute Joints",
+          B: "Prismatic Joints",
+          C: "Fixed Joints",
+          D: "Hooke Joints"
+        },
+        answer: "A",
+        explanation: "Robot wrist assemblies typically use compact, intersecting revolute joints to orient the end effector in space."
+      },
+      {
+        id: 30,
+        question: "The main function of the wrist assembly is to:",
+        options: {
+          A: "Orient the end effector",
+          B: "Supply electrical power",
+          C: "Store robot data",
+          D: "Measure distance"
+        },
+        answer: "A",
+        explanation: "While the arm body positions the wrist in 3D space, the wrist assembly itself orientates the end effector (tool/gripper) to align with the target."
+      },
+      {
+        id: 31,
+        question: "The body and arm mainly determine:",
+        options: {
+          A: "Global position of the end effector",
+          B: "End effector color",
+          C: "Battery voltage",
+          D: "Sensor range"
+        },
+        answer: "A",
+        explanation: "The first three degrees of freedom in the robot body and arm are primarily responsible for moving the wrist (and thus the end effector) to the desired spatial coordinates (positioning)."
+      },
+      {
+        id: 32,
+        question: "Common wrist motions include:",
+        options: {
+          A: "Roll, Pitch, and Yaw",
+          B: "Speed, Torque, and Power",
+          C: "Input, Output, and Memory",
+          D: "Voltage, Current, and Resistance"
+        },
+        answer: "A",
+        explanation: "Roll (rotation around wrist axis), Pitch (up/down rotation), and Yaw (side-to-side rotation) are the three typical rotational degrees of freedom in a wrist."
+      },
+      {
+        id: 33,
+        question: "An end effector is:",
+        options: {
+          A: "The tool attached to the robot",
+          B: "The robot controller",
+          C: "A type of sensor",
+          D: "A power source"
+        },
+        answer: "A",
+        explanation: "An end effector is the device or tool mounted at the end of a robot arm that interacts directly with the task (e.g., grippers, welding torches, paint sprayers)."
+      },
+      {
+        id: 34,
+        question: "Which type of end effector is used to hold objects?",
+        options: {
+          A: "Gripper",
+          B: "Sensor",
+          C: "Encoder",
+          D: "Controller"
+        },
+        answer: "A",
+        explanation: "Grippers are mechanical end effectors designed to grasp, hold, and release physical objects during manipulation."
+      },
+      {
+        id: 35,
+        question: "Which type of end effector performs manufacturing tasks?",
+        options: {
+          A: "Tool",
+          B: "Gripper",
+          C: "Sensor",
+          D: "Motor"
+        },
+        answer: "A",
+        explanation: "Tool-type end effectors are specialized instruments (like welding heads, drills, glue dispensers) that perform manufacturing operations on workpieces."
+      },
+      {
+        id: 36,
+        question: "Spot welding is an example of:",
+        options: {
+          A: "Tool-type end effector",
+          B: "Gripper-type end effector",
+          C: "Vision sensor",
+          D: "Controller function"
+        },
+        answer: "A",
+        explanation: "A spot welding gun is a production tool attached to the robot wrist, making it a tool-type end effector."
+      },
+      {
+        id: 37,
+        question: "Spray painting is commonly performed using:",
+        options: {
+          A: "Tool-type end effector",
+          B: "Hooke joint",
+          C: "Accelerometer",
+          D: "Proximity sensor"
+        },
+        answer: "A",
+        explanation: "A spray painting gun is a manufacturing tool attached to the robot wrist, making it a tool-type end effector."
+      },
+      {
+        id: 38,
+        question: "Perception in robotics is mainly achieved through:",
+        options: {
+          A: "Sensors",
+          B: "Actuators",
+          C: "Wheels",
+          D: "Batteries"
+        },
+        answer: "A",
+        explanation: "Robots acquire information about their state and environment (perception) through various onboard sensors."
+      },
+      {
+        id: 39,
+        question: "Sensors provide information about:",
+        options: {
+          A: "The robot and its environment",
+          B: "Only the battery",
+          C: "Only the controller",
+          D: "Only the actuators"
+        },
+        answer: "A",
+        explanation: "Sensors measure both the robot's internal variables (proprioception, e.g., joint angle, battery level) and external world conditions (exteroception, e.g., distance to walls)."
+      },
+      {
+        id: 40,
+        question: "The main purpose of robotic system integration is:",
+        options: {
+          A: "Make all components work together",
+          B: "Increase battery size",
+          C: "Reduce sensor count",
+          D: "Remove controllers"
+        },
+        answer: "A",
+        explanation: "System integration in robotics involves combining sensors, actuators, controllers, software, and mechanical structure into a cohesive system that operates harmoniously to achieve a goal."
+      }
+    ]
+  },
+  "3": {
+    id: "3",
+    titleEn: "Lecture 3: Sensors & Perception",
+    titleAr: "المحاضرة 3: المستشعرات والإدراك",
+    descEn: "Covers sensor classification, wheel encoders, compasses, gyroscopes, GPS/dGPS, range finders (Time of Flight, ultrasonic, laser), active/passive beacons, and mapping basics.",
+    descAr: "تغطي تصنيف الحساسات، مشفرات العجلات، البوصلة، الجيروسكوب، نظام تحديد المواقع (GPS/dGPS)، حساسات المدى (ToF، السونار، والليزر)، والعلامات الإرشادية.",
+    questions: [
+      {
+        id: 1,
+        question: "The main purpose of sensors in robotics is to:",
+        options: {
+          A: "Collect information about the environment",
+          B: "Move robot wheels directly",
+          C: "Generate mechanical power",
+          D: "Store robot programs"
+        },
+        answer: "A",
+        explanation: "Sensors are input devices that enable a robot to perceive and gather information about its internal state and the surrounding physical environment."
+      },
+      {
+        id: 2,
+        question: "Sensor performance refers to:",
+        options: {
+          A: "How well a sensor measures information",
+          B: "The speed of robot movement",
+          C: "The battery capacity",
+          D: "The motor efficiency"
+        },
+        answer: "A",
+        explanation: "Sensor performance defines metrics such as resolution, accuracy, precision, and response time, describing how well a sensor measures physical quantities."
+      },
+      {
+        id: 3,
+        question: "Sensor error is important because:",
+        options: {
+          A: "Measurements are never perfectly accurate",
+          B: "Sensors always fail",
+          C: "Motors create no noise",
+          D: "Maps are always correct"
+        },
+        answer: "A",
+        explanation: "Physical sensors are subject to noise, calibration errors, and environmental disturbances, meaning real-world measurements are never perfectly accurate."
+      },
+      {
+        id: 4,
+        question: "In mobile robotics, uncertainty mainly comes from:",
+        options: {
+          A: "Sensor and motion errors",
+          B: "Screen resolution",
+          C: "Robot color",
+          D: "Processor brand"
+        },
+        answer: "A",
+        explanation: "Uncertainty in robotics is caused by noisy sensor readings (perceptual uncertainty) and slippage or bumps in robot movement (motion uncertainty)."
+      },
+      {
+        id: 5,
+        question: "A multi-modal error distribution means:",
+        options: {
+          A: "Multiple likely values may exist",
+          B: "Only one value is possible",
+          C: "No uncertainty exists",
+          D: "All measurements are identical"
+        },
+        answer: "A",
+        explanation: "A multi-modal probability distribution has multiple peaks, indicating that there are multiple distinct, likely state hypotheses (e.g., in a symmetric environment)."
+      },
+      {
+        id: 6,
+        question: "Wheel encoders are mainly used to measure:",
+        options: {
+          A: "Wheel rotation",
+          B: "Battery voltage",
+          C: "Temperature",
+          D: "Light intensity"
+        },
+        answer: "A",
+        explanation: "Wheel encoders track the angular rotation of the robot's wheels by counting electrical pulses from rotating discs."
+      },
+      {
+        id: 7,
+        question: "Encoders are commonly used for:",
+        options: {
+          A: "Odometry",
+          B: "Mapping walls",
+          C: "Detecting colors",
+          D: "Measuring sound"
+        },
+        answer: "A",
+        explanation: "encoders measure wheel turns, which are integrated over time to estimate the robot's relative path and position, a process known as odometry."
+      },
+      {
+        id: 8,
+        question: "Odometry estimates robot motion using:",
+        options: {
+          A: "Wheel movement information",
+          B: "GPS satellites only",
+          C: "Laser reflections only",
+          D: "Camera images only"
+        },
+        answer: "A",
+        explanation: "Odometry calculates the robot's position based on cumulative feedback from wheel encoders."
+      },
+      {
+        id: 9,
+        question: "A disadvantage of odometry is:",
+        options: {
+          A: "Accumulated error over time",
+          B: "Infinite accuracy",
+          C: "High satellite dependency",
+          D: "Noisy images"
+        },
+        answer: "A",
+        explanation: "Since odometry integrates incremental changes, small errors (like wheel slip or calibration mismatch) accumulate unboundedly over time, causing drift."
+      },
+      {
+        id: 10,
+        question: "A heading sensor measures:",
+        options: {
+          A: "Robot orientation",
+          B: "Robot weight",
+          C: "Robot speed",
+          D: "Robot temperature"
+        },
+        answer: "A",
+        explanation: "Heading sensors measure the absolute or relative angular orientation (yaw/direction) of the robot."
+      },
+      {
+        id: 11,
+        question: "A compass measures orientation relative to:",
+        options: {
+          A: "Earth's magnetic field",
+          B: "GPS satellites",
+          C: "Laser beams",
+          D: "Sound waves"
+        },
+        answer: "A",
+        explanation: "Magnetic compasses detect the direction of the Earth's magnetic field lines to find magnetic North."
+      },
+      {
+        id: 12,
+        question: "A compass is mainly affected by:",
+        options: {
+          A: "Magnetic disturbances",
+          B: "Wheel diameter",
+          C: "Camera resolution",
+          D: "Battery level"
+        },
+        answer: "A",
+        explanation: "Compasses are vulnerable to local magnetic disturbances caused by indoor steel structures, power lines, and robot motors."
+      },
+      {
+        id: 13,
+        question: "A gyroscope measures:",
+        options: {
+          A: "Angular rotation",
+          B: "Linear distance",
+          C: "Light intensity",
+          D: "Air pressure"
+        },
+        answer: "A",
+        explanation: "Gyroscopes measure angular velocity (rate of rotation) about their measurement axes."
+      },
+      {
+        id: 14,
+        question: "Gyroscopes are commonly used to estimate:",
+        options: {
+          A: "Orientation changes",
+          B: "Wheel diameter",
+          C: "GPS coordinates",
+          D: "Temperature"
+        },
+        answer: "A",
+        explanation: "Integrating the angular rate of a gyroscope over time yields an estimate of the change in the robot's orientation."
+      },
+      {
+        id: 15,
+        question: "An optical gyroscope operates using:",
+        options: {
+          A: "Light",
+          B: "Sound",
+          C: "Magnets only",
+          D: "Springs"
+        },
+        answer: "A",
+        explanation: "Optical gyroscopes (like fiber-optic or ring laser gyros) utilize the Sagnac effect, measuring the phase shift between counter-propagating light beams to detect rotation."
+      },
+      {
+        id: 16,
+        question: "GPS stands for:",
+        options: {
+          A: "Global Positioning System",
+          B: "General Position Sensor",
+          C: "Global Processing System",
+          D: "Ground Position Service"
+        },
+        answer: "A",
+        explanation: "GPS stands for Global Positioning System, a satellite-based navigation network."
+      },
+      {
+        id: 17,
+        question: "GPS is mainly used to determine:",
+        options: {
+          A: "Position",
+          B: "Temperature",
+          C: "Battery voltage",
+          D: "Motor speed"
+        },
+        answer: "A",
+        explanation: "GPS receiver chips trilaterate signals from orbiting satellites to calculate global latitude, longitude, and altitude."
+      },
+      {
+        id: 18,
+        question: "GPS relies on:",
+        options: {
+          A: "Satellites",
+          B: "Magnets",
+          C: "Wheels",
+          D: "Lasers"
+        },
+        answer: "A",
+        explanation: "A GPS receiver requires line-of-sight signals from a constellation of orbiting global positioning satellites."
+      },
+      {
+        id: 19,
+        question: "GPS accuracy may decrease because of:",
+        options: {
+          A: "Signal errors and noise",
+          B: "High battery level",
+          C: "Large wheels",
+          D: "Fast processors"
+        },
+        answer: "A",
+        explanation: "Atmospheric interference, satellite clock errors, and multi-path reflections (urban canyons) introduce noise and reduce GPS accuracy."
+      },
+      {
+        id: 20,
+        question: "dGPS stands for:",
+        options: {
+          A: "Differential GPS",
+          B: "Digital GPS",
+          C: "Dynamic GPS",
+          D: "Direct GPS"
+        },
+        answer: "A",
+        explanation: "dGPS stands for Differential Global Positioning System."
+      },
+      {
+        id: 21,
+        question: "Compared to normal GPS, dGPS provides:",
+        options: {
+          A: "Higher accuracy",
+          B: "Lower accuracy",
+          C: "No position estimate",
+          D: "Faster wheel rotation"
+        },
+        answer: "A",
+        explanation: "By correcting common atmospheric and timing errors, dGPS provides significantly higher positioning accuracy (often down to centimeter levels) than standard GPS."
+      },
+      {
+        id: 22,
+        question: "dGPS improves positioning by using:",
+        options: {
+          A: "Correction information",
+          B: "Stronger motors",
+          C: "Better cameras",
+          D: "Larger batteries"
+        },
+        answer: "A",
+        explanation: "dGPS uses static ground reference stations with precisely known positions to calculate and broadcast error correction signals to mobile receivers."
+      },
+      {
+        id: 23,
+        question: "Range sensors are used to measure:",
+        options: {
+          A: "Distance",
+          B: "Temperature",
+          C: "Voltage",
+          D: "Weight"
+        },
+        answer: "A",
+        explanation: "Range sensors measure the physical distance between the sensor and surrounding obstacles."
+      },
+      {
+        id: 24,
+        question: "Many range sensors use the principle of:",
+        options: {
+          A: "Time of Flight",
+          B: "Magnetic Induction",
+          C: "Thermal Expansion",
+          D: "Fluid Pressure"
+        },
+        answer: "A",
+        explanation: "Time of Flight (ToF) is a core method where the sensor measures how long a transmitted signal takes to bounce off an object and return."
+      },
+      {
+        id: 25,
+        question: "Time of Flight measures:",
+        options: {
+          A: "Travel time of a signal",
+          B: "Battery charging time",
+          C: "Wheel acceleration time",
+          D: "CPU processing time"
+        },
+        answer: "A",
+        explanation: "ToF measures the propagation time of an emitted wave (sound or light) traveling to a target and returning."
+      },
+      {
+        id: 26,
+        question: "Ultrasonic sensors use:",
+        options: {
+          A: "Sound waves",
+          B: "Light waves",
+          C: "Magnetic fields",
+          D: "Radio waves"
+        },
+        answer: "A",
+        explanation: "Ultrasonic range finders transmit high-frequency acoustic sound pulses that are inaudible to human ears."
+      },
+      {
+        id: 27,
+        question: "Ultrasonic sensors estimate distance by measuring:",
+        options: {
+          A: "Echo return time",
+          B: "Voltage level",
+          C: "Wheel rotation",
+          D: "Compass heading"
+        },
+        answer: "A",
+        explanation: "They calculate range using the formula: distance = (speed of sound * echo travel time) / 2."
+      },
+      {
+        id: 28,
+        question: "Ultrasonic sensors belong to:",
+        options: {
+          A: "Active sensors",
+          B: "Passive sensors",
+          C: "Mechanical actuators",
+          D: "Motion controllers"
+        },
+        answer: "A",
+        explanation: "They are active sensors because they emit their own energy (sound pulses) into the environment to take measurements."
+      },
+      {
+        id: 29,
+        question: "Laser range sensors use:",
+        options: {
+          A: "Electromagnetic waves",
+          B: "Sound waves",
+          C: "Water pressure",
+          D: "Springs"
+        },
+        answer: "A",
+        explanation: "Laser range sensors (LiDAR) project concentrated light beams, which are electromagnetic waves."
+      },
+      {
+        id: 30,
+        question: "Laser range sensors also use:",
+        options: {
+          A: "Time of Flight",
+          B: "Wheel rotation",
+          C: "Magnetic fields",
+          D: "Temperature change"
+        },
+        answer: "A",
+        explanation: "Many laser sensors calculate distance by measuring the precise Time of Flight of light pulses."
+      },
+      {
+        id: 31,
+        question: "Compared to ultrasonic sensors, laser sensors usually provide:",
+        options: {
+          A: "Higher precision",
+          B: "Lower precision",
+          C: "No distance data",
+          D: "Only temperature data"
+        },
+        answer: "A",
+        explanation: "Because light has a narrow beam width and travels faster, laser sensors provide much higher resolution, precision, and range than sonar."
+      },
+      {
+        id: 32,
+        question: "Laser range finders are commonly used for:",
+        options: {
+          A: "Localization and Mapping",
+          B: "Battery charging",
+          C: "Motor cooling",
+          D: "Signal encryption"
+        },
+        answer: "A",
+        explanation: "LiDAR scanners provide detailed 2D or 3D point clouds of the surroundings, serving as the primary sensor for localization and mapping (SLAM)."
+      },
+      {
+        id: 33,
+        question: "Ground-based beacons help robots determine:",
+        options: {
+          A: "Position",
+          B: "Color",
+          C: "Battery status",
+          D: "Wheel diameter"
+        },
+        answer: "A",
+        explanation: "Beacons are markers placed at fixed, known locations in the environment that robots detect to trilaterate or triangulate their positions."
+      },
+      {
+        id: 34,
+        question: "Active beacons typically:",
+        options: {
+          A: "Emit signals",
+          B: "Absorb signals only",
+          C: "Rotate wheels",
+          D: "Generate torque"
+        },
+        answer: "A",
+        explanation: "Active beacons actively transmit signals (such as ultrasound, radio frequency, or infrared) that the robot receives to calculate range or bearing."
+      },
+      {
+        id: 35,
+        question: "Passive beacons generally:",
+        options: {
+          A: "Reflect or provide reference information",
+          B: "Produce sound continuously",
+          C: "Generate power",
+          D: "Rotate mechanically"
+        },
+        answer: "A",
+        explanation: "Passive beacons do not emit signals; instead, they reflect signal beams (like retro-reflective cylinders for LiDAR) or present visual markers (like QR codes or AprilTags)."
+      },
+      {
+        id: 36,
+        question: "Localization means:",
+        options: {
+          A: "Estimating robot position",
+          B: "Building a battery model",
+          C: "Measuring motor speed",
+          D: "Detecting voltage"
+        },
+        answer: "A",
+        explanation: "Localization is the process of estimating the robot's position and orientation (pose) relative to an environment map."
+      },
+      {
+        id: 37,
+        question: "Mapping means:",
+        options: {
+          A: "Creating a representation of the environment",
+          B: "Measuring wheel speed",
+          C: "Tracking battery charge",
+          D: "Calculating torque"
+        },
+        answer: "A",
+        explanation: "Mapping is the process of constructing a spatial representation (map) of the surrounding environment using sensor measurements."
+      },
+      {
+        id: 38,
+        question: "A robot performing localization tries to determine:",
+        options: {
+          A: "Where it is",
+          B: "How much power it consumes",
+          C: "How many sensors it has",
+          D: "What color it is"
+        },
+        answer: "A",
+        explanation: "The key question of localization is: 'Where am I?'"
+      },
+      {
+        id: 39,
+        question: "A robot performing mapping tries to determine:",
+        options: {
+          A: "What the environment looks like",
+          B: "The motor temperature",
+          C: "The battery voltage",
+          D: "The CPU speed"
+        },
+        answer: "A",
+        explanation: "The key question of mapping is: 'What does the world look like?'"
+      },
+      {
+        id: 40,
+        question: "Which pair is most directly related to robot navigation?",
+        options: {
+          A: "Localization and Mapping",
+          B: "Battery and Charger",
+          C: "Servo and DC Motor",
+          D: "USB and Arduino"
+        },
+        answer: "A",
+        explanation: "To navigate successfully, a robot must be able to estimate where it is (localization) and represent obstacles (mapping)."
+      }
+    ]
+  },
+  "4": {
+    id: "4",
+    titleEn: "Lecture 4: Actuators & Motors",
+    titleAr: "المحاضرة 4: المشغلات والمحركات",
+    descEn: "Covers the role of actuators, DC motor parts, H-Bridges, Stepper Motor step modes, Servo Motor wiring, and pulse control mechanics.",
+    descAr: "تغطي دور المشغلات، أجزاء محرك التيار المستمر (DC)، جسر H، أنماط خطوة المحرك الخطوي، وتوصيل محرك السيرفو.",
+    questions: [
+      {
+        id: 1,
+        question: "What is the main role of an actuator in a robot?",
+        options: {
+          A: "Affect the environment physically",
+          B: "Measure the environment",
+          C: "Store robot programs",
+          D: "Process sensor signals"
+        },
+        answer: "A",
+        explanation: "Actuators are output devices that allow the robot to physically interact with or manipulate its environment."
+      },
+      {
+        id: 2,
+        question: "Actuators allow robots to:",
+        options: {
+          A: "Exert forces and move",
+          B: "Store sensor readings",
+          C: "Process images only",
+          D: "Calculate probabilities"
+        },
+        answer: "A",
+        explanation: "By converting electrical signals into mechanical energy, actuators allow robots to move joints, drive wheels, and exert physical force."
+      },
+      {
+        id: 3,
+        question: "Which of the following is an actuator type?",
+        options: {
+          A: "Electric Motor",
+          B: "Camera Sensor",
+          C: "Laser Scanner",
+          D: "Microphone"
+        },
+        answer: "A",
+        explanation: "Electric motors are active components that produce movement, making them actuators. Cameras, scanners, and microphones are input sensors."
+      },
+      {
+        id: 4,
+        question: "Which actuator is most common in mobile robots?",
+        options: {
+          A: "Electric Motor",
+          B: "Hydraulic Cylinder",
+          C: "Artificial Muscle",
+          D: "Pneumatic Pump"
+        },
+        answer: "A",
+        explanation: "Electric motors are clean, lightweight, highly efficient, and easily controllable, making them the most popular actuator for mobile robots."
+      },
+      {
+        id: 5,
+        question: "Electric motors mainly convert:",
+        options: {
+          A: "Electrical energy to mechanical energy",
+          B: "Mechanical energy to electrical energy",
+          C: "Thermal energy to electrical energy",
+          D: "Light energy to mechanical energy"
+        },
+        answer: "A",
+        explanation: "Electric motors convert electrical power from a battery or supply into mechanical torque and rotation."
+      },
+      {
+        id: 6,
+        question: "When voltage is applied to a motor, it produces:",
+        options: {
+          A: "Speed and torque",
+          B: "Heat and light",
+          C: "Pressure and flow",
+          D: "Sound and vibration"
+        },
+        answer: "A",
+        explanation: "The mechanical outputs of an active electric motor are rotation speed (rpm) and rotational force (torque)."
+      },
+      {
+        id: 7,
+        question: "Electric actuators are generally:",
+        options: {
+          A: "Easy to control",
+          B: "Difficult to control",
+          C: "Always expensive",
+          D: "Always slow"
+        },
+        answer: "A",
+        explanation: "Electric actuators can be easily controlled via voltage levels, PWM signals, or microcontrollers, unlike complex hydraulic or pneumatic systems."
+      },
+      {
+        id: 8,
+        question: "Typical motor speeds are approximately:",
+        options: {
+          A: "1000–10000 rpm",
+          B: "10–100 rpm",
+          C: "100–500 rpm",
+          D: "20000–50000 rpm"
+        },
+        answer: "A",
+        explanation: "Raw electric motors typically run at high speeds between 1000 and 10000 revolutions per minute (rpm) and often require gearboxes to reduce speed and increase torque."
+      },
+      {
+        id: 9,
+        question: "Which type of motion is most common in electric motors?",
+        options: {
+          A: "Rotational motion",
+          B: "Oscillating motion",
+          C: "Vertical motion",
+          D: "Random motion"
+        },
+        answer: "A",
+        explanation: "Standard electric motors generate continuous rotational motion around their shaft axis."
+      },
+      {
+        id: 10,
+        question: "Which motor type was discussed in the lecture?",
+        options: {
+          A: "DC Motor",
+          B: "Turbine Motor",
+          C: "Jet Motor",
+          D: "Steam Motor"
+        },
+        answer: "A",
+        explanation: "The lecture focuses on Direct Current (DC) motors, Stepper motors, and Servo motors."
+      },
+      {
+        id: 11,
+        question: "Electric motors generate force because of:",
+        options: {
+          A: "Current in a magnetic field",
+          B: "Gravity and friction",
+          C: "Air pressure changes",
+          D: "Chemical reactions"
+        },
+        answer: "A",
+        explanation: "Based on electromagnetism (Lorentz Force), a current-carrying wire inside a magnetic field experiences a physical force that rotates the motor shaft."
+      },
+      {
+        id: 12,
+        question: "The stationary part of a DC motor is called:",
+        options: {
+          A: "Stator",
+          B: "Rotor",
+          C: "Brush",
+          D: "Shaft"
+        },
+        answer: "A",
+        explanation: "The stator is the stationary outer shell of the motor, usually containing permanent magnets or field windings."
+      },
+      {
+        id: 13,
+        question: "The rotating part of a DC motor is called:",
+        options: {
+          A: "Armature",
+          B: "Stator",
+          C: "Housing",
+          D: "Bearing"
+        },
+        answer: "A",
+        explanation: "The armature (or rotor) is the central core that rotates, containing the coils through which current is fed."
+      },
+      {
+        id: 14,
+        question: "The commutator is used to:",
+        options: {
+          A: "Reverse current direction",
+          B: "Increase battery voltage",
+          C: "Measure speed",
+          D: "Reduce torque"
+        },
+        answer: "A",
+        explanation: "The commutator is a split ring that reverses the direction of the electric current in the armature coils every half rotation, ensuring continuous one-way rotation."
+      },
+      {
+        id: 15,
+        question: "Brushes are used to:",
+        options: {
+          A: "Deliver current to coils",
+          B: "Increase rotation speed",
+          C: "Reduce motor size",
+          D: "Cool the motor"
+        },
+        answer: "A",
+        explanation: "Brushes are sliding contacts (often carbon) that make electrical contact with the rotating commutator to deliver electrical current to the coils."
+      },
+      {
+        id: 16,
+        question: "In a DC motor, the commutator reverses current:",
+        options: {
+          A: "Every cycle",
+          B: "Once per minute",
+          C: "Only at startup",
+          D: "Never"
+        },
+        answer: "A",
+        explanation: "To maintain continuous shaft rotation, the commutator reverses the current direction inside the rotating coils every rotation cycle (specifically every half rotation)."
+      },
+      {
+        id: 17,
+        question: "During commutation, the motor continues rotating because of:",
+        options: {
+          A: "Inertia",
+          B: "Gravity",
+          C: "Friction",
+          D: "Air pressure"
+        },
+        answer: "A",
+        explanation: "When the brushes briefly cross the gaps between commutator segments (where torque drops to zero), the mechanical inertia of the rotating shaft keeps it moving."
+      },
+      {
+        id: 18,
+        question: "Electric motors are commonly used in:",
+        options: {
+          A: "Power windows",
+          B: "Robot software",
+          C: "Operating systems",
+          D: "Network devices"
+        },
+        answer: "A",
+        explanation: "DC motors are commonly found in automotive systems like power windows, windshield wipers, and locks."
+      },
+      {
+        id: 19,
+        question: "An H-Bridge is commonly used for:",
+        options: {
+          A: "DC motor control",
+          B: "Sensor calibration",
+          C: "Data transmission",
+          D: "Voltage measurement"
+        },
+        answer: "A",
+        explanation: "An H-Bridge is an electronic circuit consisting of four switches that allows voltage to be applied across a load (like a DC motor) in either direction, enabling bidirectional rotation."
+      },
+      {
+        id: 20,
+        question: "Motor speed control is often achieved by controlling:",
+        options: {
+          A: "Current",
+          B: "Temperature",
+          C: "Resistance",
+          D: "Weight"
+        },
+        answer: "A",
+        explanation: "Controlling the current (or average voltage via PWM duty cycles) adjusts the electromagnetic torque, which determines rotation speed."
+      },
+      {
+        id: 21,
+        question: "A stepper motor moves in:",
+        options: {
+          A: "Discrete steps",
+          B: "Continuous rotation only",
+          C: "Random angles",
+          D: "Fixed speed only"
+        },
+        answer: "A",
+        explanation: "Stepper motors divide a full rotation into a large number of equal, discrete angular steps, allowing precise position control."
+      },
+      {
+        id: 22,
+        question: "In full-step operation, the example motor rotates:",
+        options: {
+          A: "90° per step",
+          B: "45° per step",
+          C: "30° per step",
+          D: "15° per step"
+        },
+        answer: "A",
+        explanation: "In full-step mode (single coil excitation phases in the example), the motor rotates 90 degrees per step."
+      },
+      {
+        id: 23,
+        question: "In half-step operation, the example motor rotates:",
+        options: {
+          A: "45° per step",
+          B: "90° per step",
+          C: "180° per step",
+          D: "22.5° per step"
+        },
+        answer: "A",
+        explanation: "Half-step mode alternates between exciting one coil and two coils, halving the angular step size (90° becomes 45°)."
+      },
+      {
+        id: 24,
+        question: "Stepper motors use:",
+        options: {
+          A: "Electromagnets",
+          B: "Hydraulic pumps",
+          C: "Air compressors",
+          D: "Springs"
+        },
+        answer: "A",
+        explanation: "The stator of a stepper motor consists of multiple electromagnets that are energized in sequence to pull the magnetic rotor."
+      },
+      {
+        id: 25,
+        question: "Stepper motors can operate:",
+        options: {
+          A: "Open loop",
+          B: "Closed loop only",
+          C: "Without power",
+          D: "Without coils"
+        },
+        answer: "A",
+        explanation: "Since they move in precise steps, stepper motors can achieve accurate positioning 'open loop' without requiring feedback sensors."
+      },
+      {
+        id: 26,
+        question: "An advantage of stepper motors is:",
+        options: {
+          A: "Simple construction",
+          B: "High maintenance",
+          C: "Complex control",
+          D: "Low precision"
+        },
+        answer: "A",
+        explanation: "Stepper motors have a brushless design and simple mechanical construction, making them durable and low maintenance."
+      },
+      {
+        id: 27,
+        question: "Another advantage of stepper motors is:",
+        options: {
+          A: "Low cost control",
+          B: "High power loss",
+          C: "Complex wiring",
+          D: "Poor positioning"
+        },
+        answer: "A",
+        explanation: "Because they do not require high-resolution feedback encoders, they offer low-cost precise positioning control."
+      },
+      {
+        id: 28,
+        question: "A disadvantage of stepper motors is:",
+        options: {
+          A: "Higher current consumption",
+          B: "Low positioning accuracy",
+          C: "Complex sensing",
+          D: "Poor reliability"
+        },
+        answer: "A",
+        explanation: "Stepper motors consume maximum current continuously even when static (to hold position), leading to higher power consumption and heat."
+      },
+      {
+        id: 29,
+        question: "Stepper motors produce high torque at:",
+        options: {
+          A: "Low speeds",
+          B: "High speeds",
+          C: "Maximum voltage",
+          D: "Zero load"
+        },
+        answer: "A",
+        explanation: "Unlike DC motors, stepper motors have high holding torque and output peak torque at low speeds. Torque drops off rapidly at high speeds."
+      },
+      {
+        id: 30,
+        question: "Stepper motors are less likely to:",
+        options: {
+          A: "Stall or slip",
+          B: "Rotate",
+          C: "Accelerate",
+          D: "Energize"
+        },
+        answer: "A",
+        explanation: "In the lecture, stepper motors are described as robust actuators that will not slip or stall unless their load rating is exceeded."
+      },
+      {
+        id: 31,
+        question: "A typical servo motor rotates approximately:",
+        options: {
+          A: "180°",
+          B: "360°",
+          C: "720°",
+          D: "Unlimited rotation"
+        },
+        answer: "A",
+        explanation: "Standard hobby servo motors are restricted by mechanical stops to rotate within a range of approximately 0 to 180 degrees."
+      },
+      {
+        id: 32,
+        question: "Servo motors are controlled by:",
+        options: {
+          A: "Desired angle",
+          B: "Desired speed only",
+          C: "Desired current",
+          D: "Desired voltage"
+        },
+        answer: "A",
+        explanation: "Servos are closed-loop position controllers; you command them to go to a specific target angle, and their internal electronics drive them there."
+      },
+      {
+        id: 33,
+        question: "Servo motors contain:",
+        options: {
+          A: "Position sensor",
+          B: "Hydraulic valve",
+          C: "Air compressor",
+          D: "Laser scanner"
+        },
+        answer: "A",
+        explanation: "To perform closed-loop control, a servo contains a DC motor, a gear train, and a built-in position feedback sensor (usually a potentiometer)."
+      },
+      {
+        id: 34,
+        question: "A servo motor usually provides:",
+        options: {
+          A: "High torque",
+          B: "High pressure",
+          C: "High temperature",
+          D: "High voltage"
+        },
+        answer: "A",
+        explanation: "Due to their integrated high-reduction gearboxes, servos generate high torque outputs relative to their compact size."
+      },
+      {
+        id: 35,
+        question: "A servo motor is connected using:",
+        options: {
+          A: "Three wires",
+          B: "Two wires",
+          C: "Four wires",
+          D: "Five wires"
+        },
+        answer: "A",
+        explanation: "Hobby servos typically use a standard 3-wire connector."
+      },
+      {
+        id: 36,
+        question: "The three servo wires are:",
+        options: {
+          A: "Power, Ground, Control",
+          B: "Data, Clock, Ground",
+          C: "Voltage, Sensor, Clock",
+          D: "Input, Output, Reset"
+        },
+        answer: "A",
+        explanation: "The wires are color-coded for Power (usually red/positive), Ground (black or brown), and Control Signal (white, yellow, or orange)."
+      },
+      {
+        id: 37,
+        question: "Servo position is determined by:",
+        options: {
+          A: "Pulse duration",
+          B: "Pulse frequency only",
+          C: "Supply current",
+          D: "Coil resistance"
+        },
+        answer: "A",
+        explanation: "The control signal is a PWM pulse train, where the duration (width) of the pulse determines the target angle of the servo horn."
+      },
+      {
+        id: 38,
+        question: "A pulse of 1.5 ms corresponds to:",
+        options: {
+          A: "90°",
+          B: "45°",
+          C: "0°",
+          D: "180°"
+        },
+        answer: "A",
+        explanation: "In standard servo signaling, a 1.5 ms pulse commands the servo to move to its neutral center position (90 degrees)."
+      },
+      {
+        id: 39,
+        question: "A pulse shorter than 1.5 ms moves the servo closer to:",
+        options: {
+          A: "0°",
+          B: "90°",
+          C: "180°",
+          D: "360°"
+        },
+        answer: "A",
+        explanation: "Pulses shorter than 1.5 ms (down to 1.0 ms) turn the servo counter-clockwise towards 0 degrees, while longer pulses (up to 2.0 ms) turn it towards 180 degrees."
+      },
+      {
+        id: 40,
+        question: "Which Arduino command moves a servo to a specific angle?",
+        options: {
+          A: "myservo.write(angle)",
+          B: "analogWrite(angle)",
+          C: "digitalWrite(angle)",
+          D: "servoMove(angle)"
+        },
+        answer: "A",
+        explanation: "Using the Arduino Servo library, the `.write(angle)` command controls the servo to rotate to a specific angle between 0 and 180."
+      }
+    ]
+  },
+  "5": {
+    id: "5",
+    titleEn: "Lecture 5: Arduino & Microcontrollers",
+    titleAr: "المحاضرة 5: الأردوينو والمتحكمات الدقيقة",
+    descEn: "Covers Arduino hardware architecture, digital and analog inputs/outputs, Pulse Width Modulation (PWM), Analog-to-Digital Converter (ADC), and serial communication.",
+    descAr: "تغطي بنية الأردوينو، المداخل والمخارج الرقمية والتناظرية، تعديل عرض النبضة (PWM)، المحول التناظري الرقمي (ADC)، والاتصال التسلسلي.",
+    questions: [
+      {
+        id: 1,
+        question: "Arduino was originally developed mainly to:",
+        options: {
+          A: "Teach electronics quickly",
+          B: "Build industrial robots",
+          C: "Design operating systems",
+          D: "Control satellites"
+        },
+        answer: "A",
+        explanation: "Arduino was created at the Interaction Design Institute Ivrea as an easy-to-use prototyping platform for students to learn electronics and coding quickly."
+      },
+      {
+        id: 2,
+        question: "Which component is used to connect Arduino to a computer?",
+        options: {
+          A: "USB Port",
+          B: "PWM Pin",
+          C: "Reset Pin",
+          D: "Power Jack"
+        },
+        answer: "A",
+        explanation: "The USB port connects the Arduino board to the computer to upload programs (sketches) and perform serial communication."
+      },
+      {
+        id: 3,
+        question: "A Shield is:",
+        options: {
+          A: "An expansion board",
+          B: "A programming language",
+          C: "A sensor type",
+          D: "A memory chip"
+        },
+        answer: "A",
+        explanation: "Shields are modular expansion boards that plug directly onto the top of the Arduino header pins to add extra capabilities (like Wi-Fi, motor control, or GPS)."
+      },
+      {
+        id: 4,
+        question: "From the microcontroller perspective, an input is:",
+        options: {
+          A: "Signal entering the board",
+          B: "Signal leaving the board",
+          C: "Power supply only",
+          D: "Communication output"
+        },
+        answer: "A",
+        explanation: "Inputs are electronic signals entering the microcontroller pins from external components (like push buttons or sensors)."
+      },
+      {
+        id: 5,
+        question: "Which device is considered an input?",
+        options: {
+          A: "Push Button",
+          B: "LED",
+          C: "Servo Motor",
+          D: "Buzzer"
+        },
+        answer: "A",
+        explanation: "A push button is an input device because it sends a signal (voltage level changes) to the microcontroller when pressed."
+      },
+      {
+        id: 6,
+        question: "Which device is considered an output?",
+        options: {
+          A: "Temperature Sensor",
+          B: "Flex Sensor",
+          C: "LED",
+          D: "Light Sensor"
+        },
+        answer: "C",
+        explanation: "An LED is an output device because the microcontroller controls it by sending voltage out to turn it on or off."
+      },
+      {
+        id: 7,
+        question: "A digital signal has:",
+        options: {
+          A: "ON and OFF states",
+          B: "Infinite values",
+          C: "Continuous values",
+          D: "Analog levels"
+        },
+        answer: "A",
+        explanation: "Digital signals are discrete and binary, meaning they only have two states: ON (HIGH/1/5V) or OFF (LOW/0/0V)."
+      },
+      {
+        id: 8,
+        question: "An analog signal can have:",
+        options: {
+          A: "A range of values",
+          B: "Only HIGH and LOW",
+          C: "Only binary values",
+          D: "Only integer values"
+        },
+        answer: "A",
+        explanation: "Analog signals are continuous, meaning they can represent any value within a range over time."
+      },
+      {
+        id: 9,
+        question: "Which function runs only once?",
+        options: {
+          A: "setup()",
+          B: "loop()",
+          C: "pinMode()",
+          D: "delay()"
+        },
+        answer: "A",
+        explanation: "The setup() function is called exactly once when the Arduino board starts up or resets. It is used to initialize variables, pin modes, etc."
+      },
+      {
+        id: 10,
+        question: "Which function runs repeatedly?",
+        options: {
+          A: "setup()",
+          B: "loop()",
+          C: "digitalWrite()",
+          D: "analogRead()"
+        },
+        answer: "B",
+        explanation: "The loop() function executes consecutively in a continuous loop, allowing your Arduino program to react and control hardware actively."
+      },
+      {
+        id: 11,
+        question: "What is the purpose of comments in code?",
+        options: {
+          A: "Explain the code",
+          B: "Execute commands",
+          C: "Store variables",
+          D: "Control hardware"
+        },
+        answer: "A",
+        explanation: "Comments are human-readable annotations that explain the functionality of the code and are ignored by the compiler."
+      },
+      {
+        id: 12,
+        question: "Which symbol starts a single-line comment?",
+        options: {
+          A: "//",
+          B: "##",
+          C: "**",
+          D: "<!--"
+        },
+        answer: "A",
+        explanation: "Double forward slashes // indicate a single-line comment in Arduino (C/C++) programming."
+      },
+      {
+        id: 13,
+        question: "Which command sets a pin as output?",
+        options: {
+          A: "pinMode(13, OUTPUT)",
+          B: "digitalWrite(13, HIGH)",
+          C: "analogWrite(13, 255)",
+          D: "delay(1000)"
+        },
+        answer: "A",
+        explanation: "The pinMode() command configures a specific digital pin to behave either as an INPUT or an OUTPUT."
+      },
+      {
+        id: 14,
+        question: "Which command turns an LED ON?",
+        options: {
+          A: "digitalWrite(pin, HIGH)",
+          B: "digitalWrite(pin, LOW)",
+          C: "analogRead(pin)",
+          D: "pinMode(pin, INPUT)"
+        },
+        answer: "A",
+        explanation: "The digitalWrite() command writes a HIGH (5V) or LOW (0V) level to a digital pin. Writing HIGH turns the connected LED on."
+      },
+      {
+        id: 15,
+        question: "What does delay(1000) mean?",
+        options: {
+          A: "Wait 1 second",
+          B: "Wait 10 seconds",
+          C: "Wait 100 seconds",
+          D: "Wait 100 milliseconds"
+        },
+        answer: "A",
+        explanation: "The delay() function pauses program execution for the specified time in milliseconds. 1000 milliseconds equals exactly 1 second."
+      },
+      {
+        id: 16,
+        question: "Arduino commands are:",
+        options: {
+          A: "Case-sensitive",
+          B: "Case-insensitive",
+          C: "Optional",
+          D: "Randomized"
+        },
+        answer: "A",
+        explanation: "Like C/C++, Arduino programming is case-sensitive, meaning commands like digitalWrite and digitalwrite are treated as entirely different."
+      },
+      {
+        id: 17,
+        question: "A global variable can be accessed:",
+        options: {
+          A: "Throughout the program",
+          B: "Inside one function only",
+          C: "Inside setup only",
+          D: "Inside loop only"
+        },
+        answer: "A",
+        explanation: "Global variables are declared outside of all functions (usually at the very top of the file) and can be accessed by any part of the program."
+      },
+      {
+        id: 18,
+        question: "PWM stands for:",
+        options: {
+          A: "Pulse Width Modulation",
+          B: "Pulse Wave Measurement",
+          C: "Power Width Modulation",
+          D: "Pulse Wireless Mode"
+        },
+        answer: "A",
+        explanation: "PWM stands for Pulse Width Modulation, a technique used to simulate analog outcomes with digital signals by modulating the width of digital pulses."
+      },
+      {
+        id: 19,
+        question: "PWM is used to mimic:",
+        options: {
+          A: "Analog output",
+          B: "Digital input",
+          C: "Serial communication",
+          D: "Memory storage"
+        },
+        answer: "A",
+        explanation: "By cycling a digital pin on and off extremely quickly at varying duty cycles, PWM mimics intermediate analog voltage levels (e.g. to dim LEDs or drive motors)."
+      },
+      {
+        id: 20,
+        question: "Which pins support PWM on Arduino Uno?",
+        options: {
+          A: "3,5,6,9,10,11",
+          B: "0,1,2,3,4,5",
+          C: "7,8,9,10,11,12",
+          D: "2,4,6,8,10,12"
+        },
+        answer: "A",
+        explanation: "On the Arduino Uno, PWM pins are denoted by a tilde symbol (~) next to the pin number: pins 3, 5, 6, 9, 10, and 11."
+      },
+      {
+        id: 21,
+        question: "What is the valid range of analogWrite() values?",
+        options: {
+          A: "0–255",
+          B: "0–1023",
+          C: "0–100",
+          D: "1–255"
+        },
+        answer: "A",
+        explanation: "The analogWrite() command accepts an 8-bit duty cycle value ranging from 0 (always off) to 255 (always on)."
+      },
+      {
+        id: 22,
+        question: "analogWrite(pin,255) produces approximately:",
+        options: {
+          A: "5V",
+          B: "0V",
+          C: "2.5V",
+          D: "1V"
+        },
+        answer: "A",
+        explanation: "A duty cycle of 255 (100%) holds the pin continuously HIGH, outputting the maximum voltage of approximately 5V."
+      },
+      {
+        id: 23,
+        question: "analogWrite(pin,0) produces approximately:",
+        options: {
+          A: "0V",
+          B: "5V",
+          C: "2.5V",
+          D: "3.3V"
+        },
+        answer: "A",
+        explanation: "A duty cycle of 0 (0%) keeps the pin continuously LOW, outputting approximately 0V."
+      },
+      {
+        id: 24,
+        question: "Which project introduces PWM?",
+        options: {
+          A: "Fade",
+          B: "Blink",
+          C: "Button",
+          D: "Serial"
+        },
+        answer: "A",
+        explanation: "The standard 'Fade' example sketch demonstrates how to fade an LED on a PWM pin by gradually altering duty cycles."
+      },
+      {
+        id: 25,
+        question: "Which project is considered the \"Hello World\" of Arduino?",
+        options: {
+          A: "Blink",
+          B: "Fade",
+          C: "Button",
+          D: "Sensor Test"
+        },
+        answer: "A",
+        explanation: "The standard 'Blink' sketch, which continuously toggles a pin high and low to flash an LED, is the introductory project for Arduino."
+      },
+      {
+        id: 26,
+        question: "Which command reads a digital input?",
+        options: {
+          A: "digitalRead()",
+          B: "analogRead()",
+          C: "digitalWrite()",
+          D: "analogWrite()"
+        },
+        answer: "A",
+        explanation: "The digitalRead() command reads the physical state of a digital pin, returning either HIGH or LOW."
+      },
+      {
+        id: 27,
+        question: "Digital input values are:",
+        options: {
+          A: "HIGH or LOW",
+          B: "0–255",
+          C: "0–1023",
+          D: "Positive only"
+        },
+        answer: "A",
+        explanation: "Digital inputs are binary and return either HIGH (when sensing a high voltage state like 5V) or LOW (0V)."
+      },
+      {
+        id: 28,
+        question: "Which command configures a digital pin for input?",
+        options: {
+          A: "pinMode(pin, INPUT)",
+          B: "digitalRead(pin)",
+          C: "analogRead(pin)",
+          D: "digitalWrite(pin)"
+        },
+        answer: "A",
+        explanation: "Using pinMode(pin, INPUT) sets the specified pin to a high-impedance state, making it suitable for reading sensor signals."
+      },
+      {
+        id: 29,
+        question: "Which statement checks a condition?",
+        options: {
+          A: "if()",
+          B: "for()",
+          C: "while()",
+          D: "switch()"
+        },
+        answer: "A",
+        explanation: "The if statement is a conditional branching statement that executes a block of code if the expression inside evaluates to true."
+      },
+      {
+        id: 30,
+        question: "analogRead() uses Arduino’s:",
+        options: {
+          A: "ADC",
+          B: "DAC",
+          C: "PWM",
+          D: "RAM"
+        },
+        answer: "A",
+        explanation: "The analogRead() command reads incoming analog voltage signals using the microcontroller's internal Analog-to-Digital Converter (ADC)."
+      },
+      {
+        id: 31,
+        question: "Arduino Uno uses a _____ ADC.",
+        options: {
+          A: "10-bit",
+          B: "8-bit",
+          C: "16-bit",
+          D: "32-bit"
+        },
+        answer: "A",
+        explanation: "The ATmega328P microcontroller on the Arduino Uno has a 10-bit Analog-to-Digital Converter."
+      },
+      {
+        id: 32,
+        question: "analogRead() returns values between:",
+        options: {
+          A: "0 and 1023",
+          B: "0 and 255",
+          C: "0 and 100",
+          D: "1 and 1024"
+        },
+        answer: "A",
+        explanation: "Since the ADC is 10-bit, it maps analog voltages between 0V and 5V to discrete integer values from 0 to 1023 (2^10 - 1)."
+      },
+      {
+        id: 33,
+        question: "A voltage of 5V corresponds approximately to:",
+        options: {
+          A: "1023",
+          B: "255",
+          C: "512",
+          D: "0"
+        },
+        answer: "A",
+        explanation: "With a 5V reference voltage, the maximum input of 5V corresponds to the maximum 10-bit converter code, which is 1023."
+      },
+      {
+        id: 34,
+        question: "A voltage of 0V corresponds approximately to:",
+        options: {
+          A: "0",
+          B: "255",
+          C: "512",
+          D: "1023"
+        },
+        answer: "A",
+        explanation: "An input voltage of 0V corresponds to the minimum 10-bit converter code, which is 0."
+      },
+      {
+        id: 35,
+        question: "Which pins are dedicated to serial communication?",
+        options: {
+          A: "0 and 1",
+          B: "2 and 3",
+          C: "4 and 5",
+          D: "12 and 13"
+        },
+        answer: "A",
+        explanation: "On the Arduino Uno, digital pin 0 (RX) and pin 1 (TX) are hardware serial pins dedicated to receiving and transmitting data."
+      },
+      {
+        id: 36,
+        question: "Serial communication transfers data as:",
+        options: {
+          A: "Zeros and Ones",
+          B: "Analog Voltages",
+          C: "Sound Signals",
+          D: "Images"
+        },
+        answer: "A",
+        explanation: "Data is transferred as a sequential stream of binary pulses (ones and zeros / HIGH and LOW voltages) over the communication line."
+      },
+      {
+        id: 37,
+        question: "Which command starts serial communication?",
+        options: {
+          A: "Serial.begin()",
+          B: "Serial.print()",
+          C: "Serial.read()",
+          D: "Serial.end()"
+        },
+        answer: "A",
+        explanation: "The Serial.begin() command configures the baud rate (speed) and opens the serial communication port."
+      },
+      {
+        id: 38,
+        question: "What does Serial.print() do?",
+        options: {
+          A: "Prints without newline",
+          B: "Prints with newline",
+          C: "Reads input",
+          D: "Stops communication"
+        },
+        answer: "A",
+        explanation: "The Serial.print() command transmits data to the computer over the USB serial line as text, without adding a carriage return or newline."
+      },
+      {
+        id: 39,
+        question: "What does Serial.println() do?",
+        options: {
+          A: "Prints and moves to next line",
+          B: "Reads sensor value",
+          C: "Starts communication",
+          D: "Delays execution"
+        },
+        answer: "A",
+        explanation: "The Serial.println() command prints data followed by a carriage return and line feed characters, moving the cursor to the next line."
+      },
+      {
+        id: 40,
+        question: "Which statement about analog sensors is TRUE?",
+        options: {
+          A: "They produce a range of values",
+          B: "They produce only HIGH/LOW",
+          C: "They use digitalWrite()",
+          D: "They return only 0 or 1"
+        },
+        answer: "A",
+        explanation: "Analog sensors output a continuous, varying range of electrical voltages corresponding to physical stimuli, which the ADC reads as a range of values."
+      }
+    ]
+  },
   "6": {
     id: "6",
     titleEn: "Lecture 6: Intro to Probabilistic Robotics",
@@ -2558,6 +4514,255 @@ const LECTURES_DATA = {
         },
         answer: "B",
         explanation: "The continuous environment is represented as discrete grid cells, making the representation discrete."
+      }
+    ]
+  },
+  "exam": {
+    id: "exam",
+    titleEn: "Midterm & Final Exams",
+    titleAr: "امتحانات نصف ونهاية الفصل",
+    descEn: "Practice questions compiled from Midterm and Final exams covering sensors, actuators, probabilistic models, Bayes filters, Kalman filters, and Particle filters.",
+    descAr: "أسئلة مجمعة من امتحانات نصف الفصل والامتحانات النهائية تغطي المستشعرات، المشغلات، النماذج الاحتمالية، مرشح بايز، كالمان، والجسيمات.",
+    questions: [
+      {
+        id: 1,
+        question: "Which sensor is commonly used to detect the presence or absence of an object?",
+        options: {
+          A: "Accelerometer",
+          B: "Proximity",
+          C: "Gyroscope",
+          D: "GPS"
+        },
+        answer: "B",
+        explanation: "A proximity sensor detects the presence or absence of nearby objects within a designated range without any physical contact."
+      },
+      {
+        id: 2,
+        question: "Which components are compared to the functioning of a human body like muscles?",
+        options: {
+          A: "Sensors",
+          B: "Actuators",
+          C: "Controllers",
+          D: "Programs"
+        },
+        answer: "B",
+        explanation: "Actuators provide the movement and physical action of the robot (such as moving limbs or wheels), which is analogous to muscles in the human body."
+      },
+      {
+        id: 3,
+        question: "Which sensors measure values internally to the robot system?",
+        options: {
+          A: "Exteroceptive",
+          B: "Proprioceptive",
+          C: "Active",
+          D: "Passive"
+        },
+        answer: "B",
+        explanation: "Proprioceptive sensors measure values internal to the robot (e.g., motor speed, joint angle, battery voltage), whereas exteroceptive sensors observe the external environment."
+      },
+      {
+        id: 4,
+        question: "Which sensors emit their own energy and measure the reaction?",
+        options: {
+          A: "Exteroceptive",
+          B: "Proprioceptive",
+          C: "Active",
+          D: "Passive"
+        },
+        answer: "C",
+        explanation: "Active sensors (like ultrasonic or laser rangefinders) emit energy (sound/light waves) into the environment and measure the response, while passive sensors (like cameras) measure ambient energy."
+      },
+      {
+        id: 5,
+        question: "Sensor resolution is:",
+        options: {
+          A: "The minimum difference between two measurement values",
+          B: "The maximum measurement value",
+          C: "The frequency of readings",
+          D: "The ratio of output change to input change"
+        },
+        answer: "A",
+        explanation: "Sensor resolution is the smallest change in the physical quantity being measured that produces a detectable change in the output signal."
+      },
+      {
+        id: 6,
+        question: "What term represents the speed with which a sensor can provide a stream of readings?",
+        options: {
+          A: "Linearity",
+          B: "Frequency",
+          C: "Range",
+          D: "Resolution"
+        },
+        answer: "B",
+        explanation: "Frequency (or sampling rate) is the number of sensor measurements/readings produced per second, representing the speed of data streaming."
+      },
+      {
+        id: 7,
+        question: "What term describes the ratio of output change to input change?",
+        options: {
+          A: "Accuracy",
+          B: "Bandwidth",
+          C: "Dynamic range",
+          D: "Sensitivity"
+        },
+        answer: "D",
+        explanation: "Sensitivity of a sensor represents how much the sensor output changes when the input physical quantity changes (output change divided by input change)."
+      },
+      {
+        id: 8,
+        question: "What term describes the difference between the sensor’s output and the true value?",
+        options: {
+          A: "Accuracy",
+          B: "Bandwidth",
+          C: "Dynamic range",
+          D: "Sensitivity"
+        },
+        answer: "A",
+        explanation: "Accuracy refers to how close the sensor measurements are to the actual true physical values. Sensor error represents the difference, and higher accuracy means lower error."
+      },
+      {
+        id: 9,
+        question: "Robot wheels optical encoders are:",
+        options: {
+          A: "Proprioceptive passive sensors",
+          B: "Proprioceptive active sensors",
+          C: "Exteroceptive passive sensors",
+          D: "Exteroceptive active sensors"
+        },
+        answer: "A",
+        explanation: "Encoders measure internal wheel rotation (proprioceptive) and do not actively emit energy to measure external environment responses (passive)."
+      },
+      {
+        id: 10,
+        question: "Which sensors are used to determine the robot's orientation and inclination?",
+        options: {
+          A: "Tactile",
+          B: "Encoders",
+          C: "Heading",
+          D: "Range"
+        },
+        answer: "C",
+        explanation: "Heading sensors (like compasses or gyroscopes) are used to measure the robot's absolute or relative orientation and angular inclination."
+      },
+      {
+        id: 11,
+        question: "Electrical motors convert electrical energy into:",
+        options: {
+          A: "Thermal energy",
+          B: "Chemical energy",
+          C: "Mechanical energy",
+          D: "Gravitational energy"
+        },
+        answer: "C",
+        explanation: "Electric motors utilize magnetic fields and electric currents to convert electrical power into mechanical torque and motion."
+      },
+      {
+        id: 12,
+        question: "Which motor requires a dedicated control circuit?",
+        options: {
+          A: "Servo",
+          B: "DC",
+          C: "Stepper",
+          D: "Linear"
+        },
+        answer: "C",
+        explanation: "Stepper motors require a driver or dedicated control circuit to sequentially energize the electromagnets in order to rotate the shaft in discrete steps."
+      },
+      {
+        id: 13,
+        question: "Which motor is given an angle to proceed to, as opposed to a speed or direction?",
+        options: {
+          A: "Servo",
+          B: "DC",
+          C: "Stepper",
+          D: "Linear"
+        },
+        answer: "A",
+        explanation: "Servo motors accept a target angular command (often via PWM width) and use an internal closed-loop feedback controller to drive the shaft to that precise position."
+      },
+      {
+        id: 14,
+        question: "If X and Y are independent, then for all x, y P(x,y) =",
+        options: {
+          A: "P(x) + P(y)",
+          B: "P(x) * P(y)",
+          C: "P(x) / P(y)",
+          D: "P(y) / P(x)"
+        },
+        answer: "B",
+        explanation: "By definition in probability theory, two random variables X and Y are independent if and only if their joint probability P(x, y) equals the product of their marginal probabilities P(x) * P(y)."
+      },
+      {
+        id: 15,
+        question: "Given that sound speed in air is 340 m/s. If the time of flight of an ultrasonic pulse is 2 seconds, the distance to the nearest object is:",
+        options: {
+          A: "680 meters",
+          B: "340 meters",
+          C: "170 meters",
+          D: "85 meters"
+        },
+        answer: "B",
+        explanation: "The Time of Flight (ToF) measures the round-trip time. Using the formula: distance = (speed * time) / 2 = (340 m/s * 2 s) / 2 = 340 meters."
+      },
+      {
+        id: 16,
+        question: "The first step in Bayes Filter uses the robot's:",
+        options: {
+          A: "Control Model",
+          B: "Motion Model",
+          C: "Sensor Model",
+          D: "Electrical Model"
+        },
+        answer: "B",
+        explanation: "The first step in a Bayes Filter is the prediction step, which computes a prior belief based on the robot's motion model and the latest control action."
+      },
+      {
+        id: 17,
+        question: "The Particle Filter is a:",
+        options: {
+          A: "Gaussian implementation of Bayes Filter",
+          B: "Uniform implementation of Bayes Filter",
+          C: "Parametric implementation of Bayes Filter",
+          D: "Non-parametric implementation of Bayes Filter"
+        },
+        answer: "D",
+        explanation: "Particle Filters approximate the belief using a finite set of random samples (particles) rather than mathematical functions with fixed parameters, making them non-parametric filters."
+      },
+      {
+        id: 18,
+        question: "The Kalman Filter is a:",
+        options: {
+          A: "Gaussian implementation of Bayes Filter",
+          B: "Uniform implementation of Bayes Filter",
+          C: "Parametric implementation of Bayes Filter",
+          D: "Non-parametric implementation of Bayes Filter"
+        },
+        answer: "A",
+        explanation: "The Kalman Filter is a parametric Bayes filter that represents the state belief with a Gaussian distribution characterized by a mean and covariance."
+      },
+      {
+        id: 19,
+        question: "The Particle Filter represents belief by:",
+        options: {
+          A: "Histograms",
+          B: "Random Samples",
+          C: "Gaussian Distribution",
+          D: "Linearization"
+        },
+        answer: "B",
+        explanation: "In a Particle Filter, the posterior probability distribution (belief) is represented by a set of random samples (particles) drawn from the state space."
+      },
+      {
+        id: 20,
+        question: "In robotics, actions are never carried out with:",
+        options: {
+          A: "Probability",
+          B: "Absolute Certainty",
+          C: "Motion",
+          D: "Observation"
+        },
+        answer: "B",
+        explanation: "Because of motor noise, wheel slippage, friction, and unknown environmental disturbances, robotic actions are never carried out with absolute certainty."
       }
     ]
   }
